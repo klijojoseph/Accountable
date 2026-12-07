@@ -17,6 +17,7 @@
   - Deviations from the plan: the end-to-end test key pair is made in `playwright.config.ts` (through `e2e/test-key.ts`), not in a `global-setup`, because the backend must have the public half before it starts. `ui-check` does not sign in: it checks the app in local mode and stops at a sign-in screen. `frontend/vite.config.ts` reads the Supabase values from the root `.env`, under either the `VITE_` or the plain names, so one set of settings serves both sides.
   - Local mode signs in as `local@localhost`, and its menu has no Sign out.
   - Tests: `npm run check` passes all 11 checks with the Supabase settings present and with them blank. Backend 123 tests, frontend 211 unit tests, and 34 end-to-end tests run on SQLite with a placeholder Supabase address that nothing may reach.
+- **CI** (`.github/workflows/ci.yml`): one job, `check`, runs on every push to any branch. It installs gitleaks and scans the repo and its git history first, so a leaked secret fails the run at once. Then it installs Node 26 and uv (`astral-sh/setup-uv` pinned to v10.4.2, the latest uv), runs `npm ci` and `npm run check` on the runner's Google Chrome, and uploads `playwright-report/` and `test-results/` if the run fails. It uses no secrets.
 - **Tests, last run (before the multi-user change):** `npm run check` passed all 11 checks: 61 backend tests (96% statement coverage), 172 frontend unit tests (88.8% statement coverage, including the contrast check for both modes); 80% is the minimum for both, and 20 end-to-end tests.
 
 ## Not done yet
