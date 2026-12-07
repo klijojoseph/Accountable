@@ -1,0 +1,12 @@
+{
+  "open": [
+    { "name": "New", "order": 0, "probability": 10, "colour": "#118AB2" },
+    { "name": "Qualified", "order": 1, "probability": 25, "colour": "#06D6A0" },
+    { "name": "Proposal", "order": 2, "probability": 50, "colour": "#FFC145" },
+    { "name": "Negotiation", "order": 3, "probability": 75, "colour": "#F78C6B" }
+  ],
+  "closed": [
+    { "name": "Won", "order": 4, "probability": 100, "colour": "#073B4C" },
+    { "name": "Lost", "order": 5, "probability": 0, "colour": "#EF476F" }
+  ]
+}

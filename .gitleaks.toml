@@ -1,0 +1,12 @@
+# gitleaks settings for `npm run check`. The default rules stay on.
+title = "Accountable"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The git-ignored .env, which holds local settings, and generated folders that git ignores"
+paths = [
+  '''(^|/)\.env(\..+)?$''',
+  '''(^|/)(\.venv|node_modules|__pycache__|test-results|data)/''',
+]

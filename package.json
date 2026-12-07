@@ -1,0 +1,25 @@
+{
+  "name": "accountable",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000\" \"npm run dev -w frontend\"",
+    "seed": "uv run python -m app.seed",
+    "build": "npm run build -w frontend",
+    "format": "npm run format -w frontend && uv run ruff format backend",
+    "check": "node scripts/check.mjs",
+    "check:quick": "node scripts/check.mjs --quick",
+    "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
+    "test:backend": "uv run pytest",
+    "test:frontend": "npm run test -w frontend",
+    "test:e2e": "playwright test",
+    "prepare": "lefthook install || true"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0",
+    "lefthook": "^2.3.1"
+  }
+}

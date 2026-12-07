@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Accountable — Mockup B, Hero</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --page: #F0F4F5; --panel: #FFFFFF; --ink: #073B4C; --muted: rgba(7, 59, 76, 0.72);
+    --green: #06D6A0; --gold: #FFC145; --coral: #F78C6B; --blue: #118AB2; --rasp: #EF476F;
+    --mist: #CDD8DB; --track: rgba(7, 59, 76, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; font-size: 14px; line-height: 1.45; }
+  .num { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .top { margin: 16px 16px 0; background: var(--panel); border-radius: 999px; padding: 10px 14px 10px 22px; display: flex; align-items: center; gap: 28px; }
+  .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; margin-right: auto; }
+  .brand i { font-style: normal; color: var(--blue); }
+  .top nav { display: flex; gap: 6px; }
+  .top nav a { color: var(--ink); text-decoration: none; padding: 9px 16px; border-radius: 999px; font-weight: 500; }
+  .top nav a.on { background: var(--ink); color: #fff; }
+  .me { width: 34px; height: 34px; border-radius: 50%; background: var(--mist); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+
+  .wrap { padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 22px; }
+  section { display: flex; flex-direction: column; gap: 18px; }
+  .title { display: flex; align-items: baseline; gap: 18px; padding: 0 8px; }
+  h1 { font-size: 30px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  .sub { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 20px; color: var(--muted); margin: 0; }
+
+  .panel { background: var(--panel); border-radius: 26px; padding: 24px 26px; min-width: 0; }
+  .panel h2 { font-size: 15px; font-weight: 700; margin: 0; }
+  .panel .hint { color: var(--muted); font-size: 12.5px; margin: 3px 0 14px; }
+
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+  .hero-main { padding: 30px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .hero-label { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .hero-value { font-size: 84px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; margin-top: 10px; }
+  .hero-meta { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 13.5px; }
+  .hero-meta b { color: var(--ink); font-weight: 600; }
+  .hero-side { display: grid; grid-template-rows: repeat(3, 1fr); gap: 14px; }
+  .stat { background: var(--page); border-radius: 20px; padding: 18px 22px; display: flex; flex-direction: column; justify-content: center; }
+  .stat .label { color: var(--muted); font-size: 13px; }
+  .stat .value { font-size: 30px; font-weight: 500; margin-top: 4px; letter-spacing: -0.02em; }
+  .stat .note { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+  .grid-31 { display: grid; grid-template-columns: 1.75fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 18px; }
+
+  .vbars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: end; height: 220px; margin-top: 8px; }
+  .vbars div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+  .vbars i { display: block; width: 100%; background: var(--blue); border-radius: 8px 8px 4px 4px; }
+  .vbars i.hi { background: var(--green); }
+  .vbars span { font-size: 11px; color: var(--muted); }
+  .vbars b { font-size: 11.5px; font-weight: 600; font-family: "JetBrains Mono", monospace; }
+
+  .fun { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 4px; }
+  .fun div { height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px; font-weight: 600; transition: none; }
+  .fun div span { font-size: 13px; }
+
+  .segbar { display: flex; height: 120px; gap: 4px; margin-top: 8px; }
+  .segbar div { border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; font-weight: 600; font-size: 13px; }
+  .segbar div b { font-family: "JetBrains Mono", monospace; font-size: 17px; font-weight: 500; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; color: var(--muted); font-size: 12.5px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+  .items { display: flex; flex-direction: column; gap: 4px; }
+  .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px; }
+  .item:nth-child(odd) { background: var(--page); }
+  .item .t { font-weight: 600; }
+  .item .s { color: var(--muted); font-size: 12.5px; }
+  .tag { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .tag.rasp { background: var(--rasp); color: #fff; }
+  .tag.blue { background: var(--blue); color: #fff; }
+  .when { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+
+  .board-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+  .totals { display: flex; gap: 14px; }
+  .totals div { background: var(--page); border-radius: 16px; padding: 12px 18px; }
+  .totals .label { color: var(--muted); font-size: 12.5px; }
+  .totals .value { font-size: 22px; font-weight: 500; margin-top: 2px; }
+  .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .col { background: var(--page); border-radius: 22px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .colhead { border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .colhead .nm { font-weight: 700; font-size: 14.5px; display: flex; justify-content: space-between; }
+  .colhead .nm span { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; opacity: .9; }
+  .colhead .amt { font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 500; }
+  .colhead .ex { font-size: 12px; opacity: .85; }
+  .drop { height: 10px; border-radius: 6px; background: rgba(17, 138, 178, .18); }
+  .deal { background: var(--panel); border-radius: 16px; padding: 13px 14px; }
+  .deal .n { font-weight: 600; }
+  .deal .o { color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+  .deal .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 13px; }
+  .deal .row .num { font-weight: 500; }
+  .deal .date { font-size: 12px; color: var(--muted); margin-top: 6px; font-family: "JetBrains Mono", monospace; }
+  .deal .late { display: inline-block; margin-top: 8px; background: var(--rasp); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .add { text-align: center; color: var(--muted); padding: 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Accounta<i>ble</i></div>
+  <nav>
+    <a class="on" href="#dashboard">Dashboard</a>
+    <a href="#">Organizations</a>
+    <a href="#">Contacts</a>
+    <a href="#">Deals</a>
+    <a href="#pipeline">Pipeline</a>
+  </nav>
+  <div class="me" aria-label="Signed-in user">LJ</div>
+</header>
+
+<div class="wrap">
+  <section id="dashboard">
+    <div class="title">
+      <h1>Dashboard</h1>
+      <p class="sub">Sales for the year, and what needs you next.</p>
+    </div>
+
+    <div class="hero">
+      <div class="panel hero-main">
+        <div>
+          <div class="hero-label">Won this year</div>
+          <div class="hero-value num">$412,000</div>
+        </div>
+        <div class="hero-meta">
+          <span><b>34</b> deals won</span><span>·</span>
+          <span><b>$1.5M</b> open pipeline</span><span>·</span>
+          <span><b>$569,000</b> expected revenue</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="stat"><div class="label">Open deals</div><div class="value num">15</div><div class="note">Across New to Negotiation</div></div>
+        <div class="stat"><div class="label">Overdue follow-ups</div><div class="value num">2</div><div class="note">Oldest was due Nov 28</div></div>
+        <div class="stat"><div class="label">Coming up this week</div><div class="value num">3</div><div class="note">Next one is Dec 5</div></div>
+      </div>
+    </div>
+
+    <div class="grid-31">
+      <div class="panel">
+        <h2>Won revenue by month</h2>
+        <p class="hint">Last 12 months, by close date. December is to date.</p>
+        <div id="line"></div>
+      </div>
+      <div class="panel">
+        <h2>Deals won by month</h2>
+        <p class="hint">Count of deals, same months</p>
+        <div class="vbars" id="bars"></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <h2>Sales funnel</h2>
+        <p class="hint">Value that has reached each stage</p>
+        <div class="fun" id="fun"></div>
+      </div>
+      <div class="panel">
+        <h2>Pipeline</h2>
+        <p class="hint">Open deals by stage, width is value</p>
+        <div class="segbar" id="seg"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="panel">
+        <h2>Follow-ups</h2>
+        <p class="hint">Overdue, then the next 7 days</p>
+        <div class="items">
+          <div class="item"><div><div class="t">Call Dana Okafor</div><div class="s">Helix Foods rollout</div></div><span class="tag rasp">Overdue</span></div>
+          <div class="item"><div><div class="t">Send revised quote</div><div class="s">Harbor Lane pilot</div></div><span class="tag rasp">Overdue</span></div>
+          <div class="item"><div><div class="t">Demo follow-up</div><div class="s">Northwind Logistics</div></div><span class="when">Dec 5</span></div>
+          <div class="item"><div><div class="t">Contract review call</div><div class="s">Brightline Studio</div></div><span class="when">Dec 7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Recent activity</h2>
+      <p class="hint">Calls, emails, notes and stage changes</p>
+      <div class="items">
+        <div class="item"><div><div class="t">Moved from Proposal to Negotiation</div><div class="s">Brightline Studio</div></div><span class="when">Dec 2</span></div>
+        <div class="item"><div><div class="t">Call with Dana Okafor</div><div class="s">Helix Foods rollout</div></div><span class="when">Dec 2</span></div>
+        <div class="item"><div><div class="t">Deal won: Greyfield Legal</div><div class="s">$120,000</div></div><span class="when">Dec 1</span></div>
+        <div class="item"><div><div class="t">Email sent to Marcus Lee</div><div class="s">Cobalt Energy</div></div><span class="when">Dec 1</span></div>
+        <div class="item"><div><div class="t">Note added</div><div class="s">Fernwood Clinic</div></div><span class="when">Nov 30</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <div class="title">
+      <h1>Pipeline</h1>
+      <p class="sub">Drop a card anywhere in a column. It stays where you put it.</p>
+    </div>
+    <div class="panel">
+      <div class="board-top">
+        <div class="totals">
+          <div><div class="label">Open pipeline</div><div class="value num">$1.5M</div></div>
+          <div><div class="label">Expected revenue</div><div class="value num">$569,000</div></div>
+        </div>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const TODAY = new Date(2026, 11, 3);
+const money = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(1) + 'M' : '$' + n.toLocaleString('en-US');
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const won = [14,22,18,31,36,42,40,45,44,50,58,12];
+const wonCount = [1,2,2,3,3,4,3,4,3,4,4,1];
+
+function lineChart(el, vals) {
+  const W = 720, H = 300, p = { l: 52, r: 16, t: 18, b: 34 }, max = 60;
+  const x = i => p.l + i * (W - p.l - p.r) / (vals.length - 1);
+  const y = v => p.t + (H - p.t - p.b) * (1 - v / max);
+  let svg = '';
+  for (let g = 0; g <= max; g += 20) {
+    svg += `<line x1="${p.l}" x2="${W - p.r}" y1="${y(g)}" y2="${y(g)}" stroke="#073B4C" stroke-opacity=".08"/>`;
+    svg += `<text x="${p.l - 10}" y="${y(g) + 4}" text-anchor="end" font-size="11" fill="#073B4C" fill-opacity=".72" font-family="JetBrains Mono">$${g}K</text>`;
+  }
+  const line = vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+  const area = line + ` L${x(vals.length - 1)} ${y(0)} L${x(0)} ${y(0)} Z`;
+  vals.forEach((v, i) => {
+    svg += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#073B4C" fill-opacity=".72">${months[i]}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Won revenue by month">
+    ${svg}<path d="${area}" fill="#06D6A0" fill-opacity=".16"/>
+    <path d="${line}" fill="none" stroke="#06D6A0" stroke-width="3.5" stroke-linejoin="round"/>
+    ${vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="#06D6A0" stroke="#fff" stroke-width="2.5"/>`).join('')}
+  </svg>`;
+}
+lineChart(document.getElementById('line'), won);
+
+const maxC = Math.max(...wonCount);
+document.getElementById('bars').innerHTML = wonCount.map((c, i) =>
+  `<div><b>${c}</b><i style="height:${(c / maxC * 86).toFixed(1)}%" class="${i === 11 ? '' : (c === maxC ? 'hi' : '')}"></i><span>${months[i]}</span></div>`).join('');
+
+const stages = [
+  { name: 'New', prob: 10, fill: '#118AB2', text: '#fff', deals: [
+    ['Northwind pilot','Northwind Logistics',80000,'Mar 12, 2027'],
+    ['Kestrel Labs intro','Kestrel Labs',70000,'Feb 26, 2027'],
+    ['Orchard Foods trial','Orchard Foods',95000,'Apr 9, 2027'],
+    ['Pemberton expansion','Pemberton Group',95000,'Mar 30, 2027']]},
+  { name: 'Qualified', prob: 25, fill: '#06D6A0', text: '#073B4C', deals: [
+    ['Helix Foods rollout','Helix Foods',110000,'Jan 15, 2027'],
+    ['Bluewater audit','Bluewater Health',85000,'Feb 5, 2027'],
+    ['Summit Dental sync','Summit Dental',70000,'Dec 18, 2026'],
+    ['Quarry Bank renewal','Quarry Bank',90000,'Jan 29, 2027'],
+    ['Lumen Print','Lumen Print Co',65000,'Nov 20, 2026']]},
+  { name: 'Proposal', prob: 50, fill: '#FFC145', text: '#073B4C', deals: [
+    ['Harbor Lane pilot','Harbor Lane',120000,'Nov 15, 2026'],
+    ['Vantage Freight routing','Vantage Freight',110000,'Jan 8, 2027'],
+    ['Ironbridge software','Ironbridge Systems',150000,'Feb 19, 2027']]},
+  { name: 'Negotiation', prob: 75, fill: '#F78C6B', text: '#073B4C', deals: [
+    ['Brightline Studio','Brightline Studio',140000,'Dec 19, 2026'],
+    ['Cobalt Energy','Cobalt Energy',95000,'Dec 21, 2026'],
+    ['Marlow Textiles','Marlow Textiles',85000,'Dec 30, 2026']]},
+  { name: 'Won', won: true, fill: '#073B4C', text: '#CDD8DB', deals: [
+    ['Atlas Retail renewal','Atlas Retail',96000,'Nov 27, 2026'],
+    ['Greyfield Legal','Greyfield Legal',120000,'Dec 1, 2026'],
+    ['Ostrava Foods','Ostrava Foods',84000,'Oct 14, 2026'],
+    ['Pine & Ash cafes','Pine & Ash',112000,'Sep 30, 2026']]},
+  { name: 'Lost', lost: true, fill: '#EF476F', text: '#fff', deals: [
+    ['Tidewater Logistics','Tidewater Logistics',64000,'Oct 2, 2026'],
+    ['Mosaic Studio','Mosaic Studio',58000,'Nov 8, 2026'],
+    ['Redwood Pharmacy','Redwood Pharmacy',66000,'Sep 18, 2026']]}
+];
+const sum = a => a.reduce((t, d) => t + d[2], 0);
+const open = stages.filter(s => s.prob !== undefined);
+
+// Funnel, one row per stage, narrowing down
+const funnel = [['New', 1240000, '#118AB2', '#fff'], ['Qualified', 980000, '#06D6A0', '#073B4C'], ['Proposal', 720000, '#FFC145', '#073B4C'], ['Negotiation', 520000, '#F78C6B', '#073B4C'], ['Won', 412000, '#073B4C', '#CDD8DB']];
+document.getElementById('fun').innerHTML = funnel.map(([n, v, c, t], i) =>
+  `<div style="width:${(100 - i * 9).toFixed(0)}%;background:${c};color:${t}"><span>${n}</span><span class="num">${money(v)}</span></div>`).join('');
+
+// Pipeline visual
+const totals = open.map(s => sum(s.deals));
+document.getElementById('seg').innerHTML = open.map((s, i) =>
+  `<div style="flex:${totals[i]};background:${s.fill};color:${s.text}"><span>${s.name}</span><b>${money(totals[i])}</b></div>`).join('');
+document.getElementById('legend').innerHTML = open.map(s => `<span style="--c:${s.fill}">${s.name} ${s.deals.length}</span>`).join('');
+
+// Board
+document.getElementById('board').innerHTML = stages.map(s => {
+  const total = sum(s.deals);
+  let head;
+  if (s.prob !== undefined) {
+    const exp = s.deals.reduce((t, d) => t + d[2] * s.prob / 100, 0);
+    head = `<div class="colhead" style="background:${s.fill};color:${s.text}"><div class="nm">${s.name}<span>${s.prob}%</span></div><div class="amt">${money(total)}</div><div class="ex">${s.deals.length} deals · expected ${money(exp)}</div></div>`;
+  } else {
+    head = `<div class="colhead" style="background:${s.fill};color:${s.text}"><div class="nm">${s.name}${s.won ? ' <em style="font-style:normal;color:#06D6A0">✓</em>' : ''}<span>${s.won ? '100%' : '0%'}</span></div><div class="amt">${money(total)}</div><div class="ex">${s.deals.length} deals · expected revenue not counted</div></div>`;
+  }
+  const cards = s.deals.map((d, i) => {
+    const late = s.prob !== undefined && new Date(d[3]) < TODAY;
+    const pr = s.prob !== undefined ? s.prob + '%' : (s.won ? 'Won' : 'Lost');
+    return `${i === 1 ? '<div class="drop"></div>' : ''}<div class="deal">
+      <div class="n">${d[0]}</div><div class="o">${d[1]}</div>
+      <div class="row"><span class="num">${money(d[2])}</span><span>${pr}</span></div>
+      <div class="date">${d[3]}</div>
+      ${late ? '<span class="late">Late</span>' : ''}
+    </div>`;
+  }).join('');
+  return `<div class="col">${head}${cards}<div class="add">+ Add deal to ${s.name}</div></div>`;
+}).join('');
+</script>
+</body>
+</html>

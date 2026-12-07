@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accountable</title>
+    <link rel="icon" href="data:," />
+    <script>
+      // Sets the stored mode before the page paints, so a dark-mode visitor does not see a light flash.
+      // "system" follows the device's setting. Keep the storage key equal to THEME_STORAGE_KEY in src/theme.ts.
+      try {
+        var choice = localStorage.getItem("accountable-theme");
+        var systemDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+        if (choice === "dark" || (choice === "system" && systemDark)) document.documentElement.dataset.theme = "dark";
+      } catch {
+        // Storage is blocked: the page stays light.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

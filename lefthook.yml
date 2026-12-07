@@ -1,0 +1,23 @@
+# Git hooks for `git commit`. Install them once with `npm install` (or `npx lefthook install`).
+# Tests are left out so that a commit stays quick; `npm run check` runs everything.
+pre-commit:
+  piped: true # run in order, and stop at the first failure
+  commands:
+    format-frontend:
+      glob: "frontend/**/*.{ts,tsx,js,css,html,json}"
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    format-backend:
+      glob: "backend/**/*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+    lint-frontend:
+      run: npm run lint -w frontend
+    types-frontend:
+      run: npm run typecheck -w frontend
+    lint-backend:
+      run: uv run ruff check backend
+    types-backend:
+      run: uv run ty check backend
+    secrets:
+      run: gitleaks protect --staged --no-banner --config .gitleaks.toml

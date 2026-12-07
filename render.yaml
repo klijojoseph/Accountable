@@ -1,0 +1,22 @@
+# One Render web service: FastAPI serves the built frontend and the API from one address.
+# The Supabase settings are entered in Render's dashboard. Their values are not written here.
+services:
+  - type: web
+    name: accountable
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen --no-dev && npm ci && npm run build
+    # Migrations run first, so the database matches the code before the server takes requests.
+    startCommand: uv run --no-dev alembic -c backend/alembic.ini upgrade head && uv run --no-dev uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
