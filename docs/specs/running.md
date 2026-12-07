@@ -14,3 +14,4 @@ Part of the Accountable spec. The index is in `docs/spec.md`.
 - The app needs an internet connection to sign in and to reach Supabase. It loads its fonts from the build, not from the web.
 - In local mode, data is stored in one SQLite file, `data/accountable.db`, which is git-ignored. Setting `ACCOUNTABLE_DB` points the app at another file.
 - On first start, an empty database is loaded with sample data. This applies to Supabase too.
+- The database schema is brought up to date each time the app starts, in local mode and on Supabase, using the migrations in `backend/migrations/`. A local database made before sign-in existed is upgraded in place, and its records keep no "created by" or "updated by" value, so they show "Sample data".

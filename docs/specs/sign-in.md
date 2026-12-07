@@ -28,4 +28,4 @@ When the Supabase settings are missing, the app runs in local mode, with no sign
 
 ## Tests
 
-The end-to-end tests and ui-check sign in with a test account that is not a real person's password, and they never reach Supabase. CI needs no secrets.
+The end-to-end tests and ui-check sign in with a test key that is not a real person's password, and they never reach Supabase. CI needs no secrets. The test key is refused when `DATABASE_URL` or `RENDER` is set, so it cannot sign in to a real database or to the deployed app.

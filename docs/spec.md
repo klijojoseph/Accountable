@@ -14,7 +14,7 @@ It has five sections: a Dashboard, Organizations, Contacts, Deals and a Pipeline
 
 **Out of scope today:** roles and permissions, so everyone can do everything; a sign-up page, since people are added in Supabase's dashboard; signing in with Google, magic links or a password reset; a phone layout; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data; moving the data in the local SQLite file to Supabase.
 
-**Users:** a small team. Everyone who has an account can see and change everything. Sign-in and the data are kept by Supabase, which is the only outside service the app uses.
+**Users:** a small team. Everyone who has an account can see and change everything. Sign-in and the data are kept by Supabase. Render hosts the app, and Supabase is the only other outside service it uses.
 
 ## Records
 
